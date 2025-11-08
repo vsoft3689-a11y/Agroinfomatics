@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}Predict | AgroInformatics{% endblock %}
+{% block content %}
+<div class="container">
+  <h2 class="mb-3"><i class="fas fa-chart-line me-2"></i>Predict Yield</h2>
+  <form method="post" class="card p-3 shadow-sm">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Crop Name</label>
+        {{ form.crop_name|add_class:'form-control' }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Rainfall (mm)</label>
+        {{ form.rainfall|add_class:'form-control' }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Temperature (°C)</label>
+        {{ form.temperature|add_class:'form-control' }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Fertilizer</label>
+        {{ form.fertilizer|add_class:'form-control' }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Soil Type</label>
+        {{ form.soil_type|add_class:'form-control' }}
+      </div>
+    </div>
+    <div class="mt-3">
+      <button class="btn btn-primary" type="submit"><i class="fas fa-calculator me-1"></i> Predict</button>
+    </div>
+  </form>
+
+  {% if result is not None %}
+  <div class="alert alert-info mt-3">
+    <strong>Predicted Yield:</strong>
+    {% if result_quintals is not None %}
+      {{ result_quintals|floatformat:2 }} quintals/acre
+      {% if result_tons %}
+        <span class="text-muted">(~{{ result_tons|floatformat:2 }} tons/acre)</span>
+      {% endif %}
+    {% else %}
+      {{ result|floatformat:2 }}
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

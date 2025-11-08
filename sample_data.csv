@@ -1,0 +1,7 @@
+crop_name,rainfall,temperature,fertilizer,soil_type,yield_value
+Wheat,450,18,Urea,Loam,2.8
+Rice,1200,28,DAP,Clay,3.6
+Maize,600,24,NPK,Sandy,3.1
+Wheat,500,17,Urea,Loam,3.0
+Rice,1100,27,DAP,Clay,3.8
+Maize,650,25,NPK,Sandy,3.3

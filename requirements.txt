@@ -1,0 +1,11 @@
+django>=5.2,<6
+pandas>=2.3
+numpy>=2.3
+scipy>=1.16
+scikit-learn>=1.7
+matplotlib>=3.10
+joblib>=1.4
+pillow>=10
+python-dotenv>=0.21
+plotly>=5.9
+django-widget-tweaks>=1.5

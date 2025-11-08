@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}History | AgroInformatics{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0"><i class="fas fa-history me-2"></i>Your Prediction History</h2>
+    <a href="{% url 'export_history_csv' %}" class="btn btn-outline-secondary">
+      <i class="fas fa-file-csv me-1"></i> Export CSV
+    </a>
+  </div>
+
+  {% if records %}
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Crop</th>
+          <th>Rainfall</th>
+          <th>Temperature</th>
+          <th>Fertilizer</th>
+          <th>Soil Type</th>
+          <th>Predicted Yield</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td>{{ r.date|date:"Y-m-d H:i" }}</td>
+          <td>{{ r.crop_name }}</td>
+          <td>{{ r.rainfall }}</td>
+          <td>{{ r.temperature }}</td>
+          <td>{{ r.fertilizer }}</td>
+          <td>{{ r.soil_type }}</td>
+          <td>{{ r.predicted_yield|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted">No predictions yet. Make a prediction to see it here.</p>
+  {% endif %}
+</div>
+{% endblock %}

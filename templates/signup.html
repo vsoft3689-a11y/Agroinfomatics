@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}Sign Up | AgroInformatics{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="mb-3"><i class="fas fa-user-plus me-2"></i>Create Account</h4>
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            {{ form.email|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            {{ form.password1|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            {{ form.password2|add_class:'form-control' }}
+          </div>
+          <button class="btn btn-success" type="submit">Sign Up</button>
+          <a class="btn btn-link" href="{% url 'login' %}">Already have an account? Login</a>
+        </form>
+      </div>
+    </div>
+  </div>
+  </div>
+{% endblock %}

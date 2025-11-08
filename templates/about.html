@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}About | AgroInformatics{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="mb-3"><i class="fas fa-info-circle me-2"></i>About AgroInformatics</h2>
+          <p class="lead">AgroInformatics is a web application that helps estimate crop yield using machine learning and provides workflows to upload data, train models, make predictions, view history, and visualize results.</p>
+
+          <hr/>
+
+          <h5 class="mt-3">What this project does</h5>
+          <ul class="mb-3">
+            <li>Upload CSV data containing features such as <em>crop_name</em>, <em>rainfall</em>, <em>temperature</em>, <em>fertilizer</em>, and <em>soil_type</em>.</li>
+            <li>Train a regression model on historical data to learn relationships between inputs and yield.</li>
+            <li>Predict yield for new inputs and log predictions for the signed-in user.</li>
+            <li>Visualize recent predictions to understand trends.</li>
+            <li>Export your prediction history as CSV.</li>
+          </ul>
+
+          <h5 class="mt-3">How the prediction works</h5>
+          <p>The backend loads a saved model and calls <code>predict_single</code> in <code>yield_predictor/ml.py</code> using the form inputs. The result is presented on the Predict page as <strong>quintals per acre</strong> and an approximate conversion to <strong>tons per acre</strong>.</p>
+
+          <h5 class="mt-3">Technology stack</h5>
+          <ul class="mb-3">
+            <li><strong>Backend:</strong> Django 3.x, Django Auth, Messages Framework</li>
+            <li><strong>ML/Data:</strong> scikit-learn (Random Forest), pandas, joblib</li>
+            <li><strong>Database:</strong> SQLite (dev)</li>
+            <li><strong>Frontend:</strong> Bootstrap 5, Font Awesome, Django templates, widget_tweaks</li>
+            <li><strong>Visualization:</strong> Matplotlib (server-side rendering)</li>
+          </ul>
+
+          <h5 class="mt-3">Key pages</h5>
+          <ul class="mb-3">
+            <li><code>/</code>: Home</li>
+            <li><code>/about/</code>: About</li>
+            <li><code>/upload/</code>: Upload CSV</li>
+            <li><code>/train/</code>: Train model</li>
+            <li><code>/predict/</code>: Predict yield</li>
+            <li><code>/visualize/</code>: Visualize predictions</li>
+            <li><code>/history/</code>: Your prediction history (requires login)</li>
+          </ul>
+
+          <div class="alert alert-secondary">Note: Units shown on the Predict page are <strong>quintals per acre</strong> with an approximate conversion to <strong>tons per acre</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

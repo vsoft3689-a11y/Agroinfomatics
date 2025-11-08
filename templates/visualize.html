@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Visualize | AgroInformatics{% endblock %}
+{% block content %}
+<div class="container">
+  <h2 class="mb-3"><i class="fas fa-chart-bar me-2"></i>Visualizations</h2>
+  {% if has_data and chart_uri %}
+  <div class="card shadow-sm">
+    <div class="card-body text-center">
+      <img src="{{ chart_uri }}" alt="Recent Predictions Chart" class="img-fluid"/>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No prediction history available yet. Make a prediction to see charts.</p>
+  {% endif %}
+</div>
+{% endblock %}
